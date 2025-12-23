@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>devsInc</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<header>
+    <nav>
+        <ul><h1>devsInc</h1>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+<body>
+
+
+ <main class="content-wrapper">
+ <form action="/action_page.php">
+     <h2>Dice Generator</h2>
+    <div class="dice-container">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHRreXJ4Z3R5eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3o7TKVUn7iM8FMEU24/giphy.gif" 
+         alt="Rolling Dice" 
+         id="diceImage" 
+         style="max-width: 150px; border-radius: 10px;">
+</div>
+
+  <label for="diceType">Choose your Dice!</label><br>
+  <select name="dice" id="dice">
+    <option value="6">D6 (6 Sides)</option>
+    <option value="10">D10 (10 Sides)</option>
+    <option value="20">D20 (20 Sides)</option>
+  </select>
+  <br><br>
+  <input type="button" value="Roll Dice!" id="rollBtn">
+    <h3 id="resultDisplay">Result: --</h3>
+</form> 
+</main>
+
+
+
+    <footer>
+        <p>&copy; 2023 devsInc. All rights reserved.</p>
+    </footer>
+    <script src="/featurelogic/script.js"></script>
+</body>
+</html>

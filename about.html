@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>devsInc</title>
+    <link rel="stylesheet" href="about.css">
+</head>
+<header>
+    <nav>
+        <ul>
+            <h1>devsInc</h1>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<body>
+    <div>
+        <h2>1. Building the Layout (HTML & CSS)</h2>
+        <p>My goal was to create a clean, dark-themed landing page with a navigation bar that stays at the top and a
+            footer that stays at the bottom.
+
+            Solving the "Overlapping" Navbar: When I set my nav to position: fixed, it floated on top of my content,
+            hiding my "Dice Generator" title.
+            I fixed this by adding padding-top: 80px to my body in CSS to push the visible content back into view.
+
+            Mastering the "Sticky Footer": I wanted the footer to stay at the bottom of the screen even if the page
+            didn't have much content.
+            I achieved this by making the body a Flexbox container (display: flex; flex-direction: column; min-height:
+            100vh) and giving the footer a margin-top: auto.
+            This "auto" margin acts like a spring, pushing the footer to the very bottom.
+
+            Centering the UI: I initially tried display: center, but learned that isn't a real CSS command.
+            I fixed the centering by setting the main content to display: flex and using align-items:
+            center to keep my dice and buttons perfectly aligned in the middle of the screen.</p><br>
+
+        <h2>2. Developing the "Engine" (JavaScript)</h2>
+        <p>The most challenging part was making the "Roll" button actually do something.
+            I had to bridge the gap between my static HTML and my JavaScript logic.
+
+            The Reusable Function: I wrote a rollDice(sides) function.
+            I used Math.floor(Math.random() * sides) + 1 to ensure I get a whole number between 1 and the number of
+            sides chosen.
+            By using a parameter (sides), I can use the same function for a D6, D10, or D20.
+
+            Connecting the IDs: My button wasn't working at first because my JavaScript was looking for an ID (rollBtn)
+            that I hadn't added to my HTML yet.
+            I fixed this by ensuring every element my script needed to "touch" had a matching id attribute in the HTML.
+
+            Fixing the Script Timing: My script originally failed to load because I put it in the 'head'.
+            The script was looking for the button before the button was even drawn! I fixed this by moving the 'script'
+            tag to the very bottom of the 'body'.</p><br>
+
+        <h2>3. Testing & Troubleshooting</h2>
+        <p>I didn't just hope the code worked; I used the browser's tools to prove it.
+
+            Console Debugging: I used console.log to print the results of D6 and D10 rolls directly to the browser
+            console.
+            This helped me verify that the math was correct before I even worried about displaying it on the screen.
+
+            Reading Error Messages: When the button didn't work, I checked the Inspect > Console tab.
+            I learned to read errors like "ReferenceError" (which meant my function was missing or commented out) and
+            "TypeError" (which meant my IDs didn't match).
+
+            Unit Testing: I created a testMyDice() function to automatically verify that a 6-sided die never rolled a 0
+            or a 7.
+            Seeing "It works!" in my console gave me the confidence to move on to the UI.</p><br>
+
+        <h2>Summary of My Growth</h2>
+        <p>Throughout this project, I moved from just writing code to actually debugging it.
+        I now understand how HTML, CSS, and JavaScript work together as a system.
+        I successfully managed branches in Git for my UI and Logic, and I’m ready to push the final, working version to
+        GitHub.</p>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 devsInc. All rights reserved.</p>
+    </footer>
+    <script src="/featurelogic/script.js"></script>
+</body>
+
+</html>
