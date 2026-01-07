@@ -1,0 +1,117 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Note to self: "I am killing all the default 'mystery' spacing browsers add. 
+    By setting border-box, I'm making sure that if I add 20px of padding to a 100% wide box, it stays 100% and doesn't create a horizontal scrollbar. 
+    This is my foundation."*/
+}
+
+
+body {
+    background: #000000;
+    font-family: Arial, sans-serif;
+    color: #FFFFFF;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Takes up full height of the device */
+    margin: 0;
+    padding-top: 80px; 
+    /* Note to self: I'm using display: flex and min-height: 100vh so the body always fills the screen. 
+    This is what allows my footer to be pushed to the bottom later. 
+    I added padding-top: 80px because my navbar is floating; without this, my title would be hidden behind the nav.
+
+    Correction to self: I should probably remove border-radius: 5px from the body. 
+    The screen is a rectangle; rounding the body won't show up and might just look messy. */
+}
+
+
+nav {
+    background: #1a1a1a;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    /* Note to self: By using position: fixed, I'm pinning this to the top of the screen. 
+    z-index: 1000 ensures it stays 'on top' of my images and text as I scroll. 
+    Since it's fixed, margin-bottom doesn't actually push the content away anymore—that's why I had to use the body padding instead. */
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+}
+
+li {
+    display: block;
+}
+
+ul li a {
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    display: inline-block;
+
+    /* Note to self: I swapped the old 'float' method for display: flex and gap: 10px. This is much easier to manage. 
+    I also made sure my <a> tags are inline-block so the padding actually creates a large, clickable 'button' area for the user's thumb on my iPad. */
+}
+
+main {
+padding: 20px;
+    flex: 1; /* Keeps the sticky footer at the bottom */
+    
+    /* 1. Tell the container to use Flexbox */
+    display: flex;
+    
+    /* 2. Stack children vertically (Title, then Dice, then Button) */
+    flex-direction: column;
+    
+    /* 3. Center items horizontally */
+    align-items: center;
+    
+    /* 4. Center items vertically within the remaining space */
+    justify-content: center;
+    
+    /* 5. Add a gap so my dice and buttons aren't touching */
+    gap: 20px;
+    text-align: center;
+
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.dice-container {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 20px;
+    margin-top: auto;
+    /* This is the magic line that pushes it down */
+    width: 100%;
+
+    /* Note to self: 
+    The margin-top: auto is the hero here. Because the body is a flex container, 
+    this 'auto' margin eats up all the extra empty space on the page and sticks my footer to the very bottom, 
+    even on pages with almost no text. */
+}
